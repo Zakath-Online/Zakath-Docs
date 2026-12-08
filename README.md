@@ -34,6 +34,7 @@
 | [Threat model and privacy](architecture/threat-model.md) | What we protect, the threats we design against and the controls in place |
 | [Contributing workflow](contributing/workflow.md) | Fork-based workflow, branches, commits and pull requests |
 | [Release process](contributing/releases.md) | Versioning, changelogs and tags |
+| [Writing style guide](contributing/style-guide.md) | Voice, terms, numbers and Markdown conventions |
 | [Glossary](glossary.md) | Zakat, project and data terms used across the docs |
 | [Roadmap](roadmap.md) | Where the project is heading |
 | [Domains and hosting](operations/domains.md) | The zakath.online domain plan |
