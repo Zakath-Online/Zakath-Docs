@@ -31,6 +31,7 @@
 | --- | --- |
 | [Getting started](getting-started/README.md) | Set up a development environment and run every project locally |
 | [Architecture](architecture/overview.md) | How the repositories fit together, and the data flow of a calculation |
+| [Threat model and privacy](architecture/threat-model.md) | What we protect, the threats we design against and the controls in place |
 | [Contributing workflow](contributing/workflow.md) | Fork-based workflow, branches, commits and pull requests |
 | [Release process](contributing/releases.md) | Versioning, changelogs and tags |
 | [Glossary](glossary.md) | Zakat, project and data terms used across the docs |
