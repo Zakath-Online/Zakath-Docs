@@ -7,4 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Glossary of Zakat, project and data terms.
+
+## Initial
+
+### Added
+
 - Initial repository scaffolding, tooling, CI and documentation.
