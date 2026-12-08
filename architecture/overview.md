@@ -48,4 +48,4 @@ flowchart TB
 - **Decimal-safe.** Money is handled as decimal strings, never as binary floating point.
 - **Private.** No user financial data is sent to a server in the current architecture.
 
-See [ADR 0002](../decisions/0002-methodology-as-data.md) and [ADR 0003](../decisions/0003-client-side-calculation.md).
+See [ADR 0002](../decisions/0002-methodology-as-data.md), [ADR 0003](../decisions/0003-client-side-calculation.md) and the [threat model](threat-model.md).
