@@ -1,0 +1,50 @@
+# GitHub Pages configuration for https://docs.zakath.online
+title: Zakath Online Docs
+description: Contributor handbook, architecture and decision records for Zakath Online.
+url: https://docs.zakath.online
+baseurl: ''
+lang: en-GB
+
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+  - jekyll-readme-index
+  - jekyll-seo-tag
+
+relative_links:
+  enabled: true
+  collections: false
+titles_from_headings:
+  enabled: true
+  strip_title: false
+
+search_enabled: true
+heading_anchors: true
+color_scheme: light
+mermaid:
+  version: '11.4.0'
+
+aux_links:
+  zakath.online: https://zakath.online
+  GitHub: https://github.com/Zakath-Online
+aux_links_new_tab: true
+
+gh_edit_link: true
+gh_edit_link_text: Edit this page on GitHub
+gh_edit_repository: https://github.com/Zakath-Online/Zakath-Docs
+gh_edit_branch: main
+gh_edit_view_mode: edit
+
+footer_content: 'Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Built in the open by Zakath Online contributors.'
+
+include:
+  - .github
+exclude:
+  - CHANGELOG.md
+  - CITATION.cff
+  - .markdownlint-cli2.jsonc
+  - decisions/template.md
