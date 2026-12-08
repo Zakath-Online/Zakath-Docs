@@ -17,7 +17,8 @@
   <a href="getting-started/README.md">Getting started</a> ·
   <a href="architecture/overview.md">Architecture</a> ·
   <a href="contributing/workflow.md">Workflow</a> ·
-  <a href="decisions/README.md">Decisions</a>
+  <a href="decisions/README.md">Decisions</a> ·
+  <a href="roadmap.md">Roadmap</a>
 </p>
 
 </div>
@@ -32,6 +33,7 @@
 | [Architecture](architecture/overview.md) | How the repositories fit together, and the data flow of a calculation |
 | [Contributing workflow](contributing/workflow.md) | Fork-based workflow, branches, commits and pull requests |
 | [Release process](contributing/releases.md) | Versioning, changelogs and tags |
+| [Roadmap](roadmap.md) | Where the project is heading |
 | [Domains and hosting](operations/domains.md) | The zakath.online domain plan |
 | [Architecture decisions](decisions/README.md) | Architecture Decision Records (ADRs) |
 

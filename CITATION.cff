@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it using the metadata below.
+type: software
+title: "Zakath-Docs"
+abstract: "Contributor handbook, architecture and decision records for Zakath Online."
+authors:
+  - name: Zakath Online contributors
+repository-code: https://github.com/Zakath-Online/Zakath-Docs
+url: https://zakath.online
+license: CC-BY-4.0
+version: 0.1.0
+keywords:
+  - zakat
+  - documentation
+  - handbook
+  - architecture
