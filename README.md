@@ -33,6 +33,7 @@
 | [Architecture](architecture/overview.md) | How the repositories fit together, and the data flow of a calculation |
 | [Contributing workflow](contributing/workflow.md) | Fork-based workflow, branches, commits and pull requests |
 | [Release process](contributing/releases.md) | Versioning, changelogs and tags |
+| [Glossary](glossary.md) | Zakat, project and data terms used across the docs |
 | [Roadmap](roadmap.md) | Where the project is heading |
 | [Domains and hosting](operations/domains.md) | The zakath.online domain plan |
 | [Architecture decisions](decisions/README.md) | Architecture Decision Records (ADRs) |
