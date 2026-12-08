@@ -48,7 +48,7 @@ Project-specific detail lives next to the code:
 
 ## Status
 
-This handbook is being written alongside the code. It will be published at [docs.zakath.online](https://docs.zakath.online) once hosting is set up; until then, read it on GitHub.
+This handbook is being written alongside the code. It is published with GitHub Pages at [docs.zakath.online](https://docs.zakath.online), built from `main` with the [Just the Docs](https://just-the-docs.com) theme. You can also read it directly on GitHub.
 
 ## Contributing
 
