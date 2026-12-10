@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-10
+- **Amended by:** [0010](0010-firebase-auth-and-firestore-on-free-tiers.md) (no managed backups on the free plan)
 
 ## Context
 

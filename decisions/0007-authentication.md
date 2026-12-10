@@ -1,6 +1,6 @@
 # 0007: Self-hosted authentication with Better Auth
 
-- **Status:** Accepted
+- **Status:** Superseded by [0010](0010-firebase-auth-and-firestore-on-free-tiers.md)
 - **Date:** 2026-12-10
 
 ## Context

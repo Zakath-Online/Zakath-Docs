@@ -5,7 +5,8 @@ The project owns **zakath.online**. DNS is managed in Cloudflare. Addresses mark
 | Address | Serves | Source repository | Status |
 | --- | --- | --- | --- |
 | `zakath.online` | Website and calculator | [Zakath-Web](https://github.com/Zakath-Online/Zakath-Web) | Live on Cloudflare Workers |
-| `app.zakath.online` | Signed-in app: saved holdings, hawl years, reminders | [Zakath-App](https://github.com/Zakath-Online/Zakath-App) | Planned on Cloudflare Workers |
+| `app.zakath.online` | Hawl, the signed-in app: saved holdings, hawl years, reminders, help | [Zakath-App](https://github.com/Zakath-Online/Zakath-App) | Planned on Cloudflare Workers |
+| `admin.zakath.online` | Diwan, the admin portal: tickets, accounts, waitlist | [Zakath-Admin](https://github.com/Zakath-Online/Zakath-Admin) | Planned on Cloudflare Workers |
 | `docs.zakath.online` | This handbook | [Zakath-Docs](https://github.com/Zakath-Online/Zakath-Docs) | Live on GitHub Pages (Actions deploy) |
 | `docs.zakath.online/engine` | Engine documentation | [Zakath-Engine](https://github.com/Zakath-Online/Zakath-Engine) | Planned |
 | `docs.zakath.online/integrations` | Integrations documentation | [Zakath-Integrations](https://github.com/Zakath-Online/Zakath-Integrations) | Planned |
