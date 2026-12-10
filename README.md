@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://docs.zakath.online"><img src=".github/assets/banner.png" alt="Zakath-Docs: the contributor handbook" width="100%"></a>
+<a href="https://docs.zakath.online"><img src="assets/banner.png" alt="Zakath-Docs: the contributor handbook" width="100%"></a>
 
 <h1>Zakath-Docs</h1>
 
