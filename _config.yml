@@ -25,6 +25,8 @@ titles_from_headings:
 search_enabled: true
 heading_anchors: true
 color_scheme: light
+logo: '/assets/logo.svg'
+favicon_ico: '/assets/favicon.ico'
 mermaid:
   version: '11.4.0'
 
