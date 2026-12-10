@@ -60,8 +60,11 @@ Zakath-App stores account data and encrypted financial data on the server ([ADR 
 | Asset | Why it matters |
 | --- | --- |
 | Accounts and sessions | A takeover exposes a person's full financial picture. |
+| Admin accounts (Diwan) | Can disable or delete accounts and read support tickets. |
+| Firebase service-account key | Full Firestore and Authentication access for the project. |
 | Stored financial payloads | Holdings, debts, results and payments over many years. |
 | Key-encryption key | Decrypts every user's data key. |
+| Waitlist entries and ticket text | Names, emails, phone numbers and complaints. |
 | OAuth client secrets and email API key | Allow impersonating the app to Google or sending mail as us. |
 
 ### Data flow
@@ -70,20 +73,26 @@ Zakath-App stores account data and encrypted financial data on the server ([ADR 
 flowchart LR
   U[User] --> B[Browser]
   B -- calculateZakat --> E[Zakath-Engine in the tab]
-  B -- HTTPS, session cookie --> W[Zakath-App Worker]
-  W -- encrypted payloads --> D[(D1)]
-  W -- KEK from secret --> K[Worker secrets]
-  W -- verification and reminder mail --> M[Email provider]
-  B -- OAuth redirect --> G[Google]
+  B -- sign-in --> FA[Firebase Authentication]
+  B -- HTTPS, session cookie --> W[Hawl Worker]
+  W -- encrypted payloads, REST --> D[(Firestore asia-southeast1)]
+  W -- KEK and service-account key --> K[Worker secrets]
+  W -- reminder and ticket mail --> M[Email provider]
+  A[Admin] --> AW[Diwan Worker]
+  AW -- tickets, waitlist, account state --> D
+  V[Visitor] -- waitlist create only --> D
 ```
 
 ### Threats and controls
 
 | Threat | Control |
 | --- | --- |
-| Credential stuffing or brute force | Rate limits on auth routes stored in D1; scrypt password hashing; verified email required before data is saved. |
-| Session theft | `HttpOnly`, `Secure`, `SameSite=Lax` cookies scoped to `app.zakath.online`; sessions expire; sign-out revokes the session row. |
-| Cross-site request forgery | Better Auth origin checks on auth routes; app mutations only through same-origin POST server actions. |
+| Credential stuffing or brute force | Firebase Authentication's abuse protection and password hashing; verified email required before data is saved. |
+| Session theft | `HttpOnly`, `Secure`, `SameSite=Lax` cookies scoped to `app.zakath.online`; sessions expire; sign-out revokes the user's refresh tokens, which invalidates session cookies on the next check. |
+| Cross-site request forgery | Session cookies are created only by a same-origin POST carrying a fresh ID token; app mutations only through same-origin POST server actions. |
+| Client writes to Firestore | Security rules deny everything except a validated waitlist `create`; rules are tested in the emulator. |
+| Admin misuse or takeover | Admin claim granted only by a CLI script; every admin action audited; Diwan has no access to the key-encryption key, so it cannot read financial records. |
+| Waitlist spam | Field validation in rules; App Check with reCAPTCHA v3 can be enforced if needed. |
 | Account confusion through social sign-in | Accounts link only on a verified email. |
 | Database or backup leak | Financial values encrypted with per-user data keys ([ADR 0008](../decisions/0008-encryption-of-stored-financial-data.md)); the key-encryption key lives only in Worker secrets. |
 | Payload swapped between rows or users | Record ID and user ID bound as AES-GCM additional data. |
@@ -95,7 +104,8 @@ flowchart LR
 
 - The operator can decrypt data with the Worker secret. An opt-in end-to-end vault would remove this.
 - Email-based password reset is only as safe as the user's mailbox.
-- Cloudflare and the email provider are processors of personal data.
+- Cloudflare, Google (Firebase) and the email provider are processors of personal data.
+- The free Firebase plan has no managed backups, so an operator mistake cannot be rolled back.
 
 ## Reporting
 
