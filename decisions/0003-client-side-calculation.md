@@ -1,6 +1,6 @@
 # 0003: Calculate on the client by default
 
-- **Status:** Accepted
+- **Status:** Accepted; amended by [0006](0006-accounts-and-server-side-storage.md) for Zakath-App
 - **Date:** 2026-12-09
 
 ## Context

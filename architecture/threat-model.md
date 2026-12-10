@@ -4,7 +4,7 @@ This page records what Zakath Online protects, the threats we design against and
 
 ## Scope
 
-The current preview of Zakath-Web at `zakath.online`, Zakath-Engine running in the browser, and the build and release pipeline of all repositories. A future API is out of scope until it has its own review (see [ADR 0003](../decisions/0003-client-side-calculation.md)).
+The current preview of Zakath-Web at `zakath.online`, Zakath-App at `app.zakath.online` (see [Zakath-App](#zakath-app)), Zakath-Engine running in the browser, and the build and release pipeline of all repositories. A future API is out of scope until it has its own review (see [ADR 0003](../decisions/0003-client-side-calculation.md)).
 
 ## Assets
 
@@ -50,6 +50,52 @@ Entries never leave the browser tab. The preview sets no cookies, uses no analyt
 - Inline scripts are allowed by the CSP because the framework emits them. Moving to nonces would tighten this.
 - A compromised device or browser extension can read entries; this is outside our control.
 - Live price providers are not yet integrated. Calling one from the browser will add a third-party origin and must update the CSP and this page.
+
+## Zakath-App
+
+Zakath-App stores account data and encrypted financial data on the server ([ADR 0006](../decisions/0006-accounts-and-server-side-storage.md)). Everything above about Zakath-Web still applies to `zakath.online`.
+
+### Additional assets
+
+| Asset | Why it matters |
+| --- | --- |
+| Accounts and sessions | A takeover exposes a person's full financial picture. |
+| Stored financial payloads | Holdings, debts, results and payments over many years. |
+| Key-encryption key | Decrypts every user's data key. |
+| OAuth client secrets and email API key | Allow impersonating the app to Google or sending mail as us. |
+
+### Data flow
+
+```mermaid
+flowchart LR
+  U[User] --> B[Browser]
+  B -- calculateZakat --> E[Zakath-Engine in the tab]
+  B -- HTTPS, session cookie --> W[Zakath-App Worker]
+  W -- encrypted payloads --> D[(D1)]
+  W -- KEK from secret --> K[Worker secrets]
+  W -- verification and reminder mail --> M[Email provider]
+  B -- OAuth redirect --> G[Google]
+```
+
+### Threats and controls
+
+| Threat | Control |
+| --- | --- |
+| Credential stuffing or brute force | Rate limits on auth routes stored in D1; scrypt password hashing; verified email required before data is saved. |
+| Session theft | `HttpOnly`, `Secure`, `SameSite=Lax` cookies scoped to `app.zakath.online`; sessions expire; sign-out revokes the session row. |
+| Cross-site request forgery | Better Auth origin checks on auth routes; app mutations only through same-origin POST server actions. |
+| Account confusion through social sign-in | Accounts link only on a verified email. |
+| Database or backup leak | Financial values encrypted with per-user data keys ([ADR 0008](../decisions/0008-encryption-of-stored-financial-data.md)); the key-encryption key lives only in Worker secrets. |
+| Payload swapped between rows or users | Record ID and user ID bound as AES-GCM additional data. |
+| One user reading another's data | Every query filters by the session's user ID; tests cover this. |
+| Financial values in logs | Logs record event types only, never payloads. |
+| Lost control after leaving | Export and immediate deletion ([ADR 0009](../decisions/0009-data-retention-export-and-deletion.md)). |
+
+### Residual risks
+
+- The operator can decrypt data with the Worker secret. An opt-in end-to-end vault would remove this.
+- Email-based password reset is only as safe as the user's mailbox.
+- Cloudflare and the email provider are processors of personal data.
 
 ## Reporting
 
