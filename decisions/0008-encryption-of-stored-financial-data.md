@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-10
+- **Amended by:** [0010](0010-firebase-auth-and-firestore-on-free-tiers.md) (key-encryption key stays a Worker secret)
 
 ## Context
 

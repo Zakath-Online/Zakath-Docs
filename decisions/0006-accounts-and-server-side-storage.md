@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-10
 - **Amends:** [0003](0003-client-side-calculation.md) for `app.zakath.online` only
+- **Amended by:** [0010](0010-firebase-auth-and-firestore-on-free-tiers.md) (Firestore instead of D1)
 
 ## Context
 
