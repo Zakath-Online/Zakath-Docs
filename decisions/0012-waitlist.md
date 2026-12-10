@@ -10,7 +10,7 @@ Before Hawl launches, the website collects people who want to be told when it do
 ## Decision
 
 - The website form takes a **name**, **email** and optional **phone number**, plus explicit consent to be contacted about the launch.
-- The browser writes the entry straight to Firestore over its REST API. The document id is the SHA-256 hash of the normalised email, so repeat sign-ups cannot create duplicates.
+- A server action on the website writes the entry to Firestore over its REST API, using only the public web API key, so the security rules apply exactly as they would to a browser. The form works without JavaScript. The document id is the SHA-256 hash of the normalised email, so repeat sign-ups cannot create duplicates.
 - Firestore rules allow only `create` on `waitlist/{id}`, only with the exact expected fields, types and lengths, and with `createdAt` set to the request time. No client can read, update or delete entries.
 - Entries are kept until launch contact is done, or until the person asks for removal, which Diwan handles.
 
