@@ -16,7 +16,7 @@ The project wants Firebase for sign-in and data, a separate admin portal, and a 
 - **Data:** one Firestore database per Firebase project, location `asia-southeast1` (Singapore), because most users are in Asia.
 - **Compute:** Hawl (`app.zakath.online`) and Diwan (`admin.zakath.online`) run as Next.js apps on the Cloudflare Workers free tier. They reach Firestore and the Identity Toolkit through Google's REST APIs with a service account whose key is a Worker secret. Reminders stay on a Cloudflare cron trigger.
 - **Rules:** Firestore security rules deny all client access except creating a waitlist entry ([0012](0012-waitlist.md)). Every other read and write goes through the server, which bypasses the rules with its service account and enforces ownership itself. Rules, indexes and emulator tests live in the new **Zakath-Firebase** repository.
-- **Projects:** `zakath-online-dev` and `zakath-online-prod`, each with three registered web apps: website, Hawl, Diwan.
+- **Projects:** `zakath-online-development` and `zakath-online-production`, each with three registered web apps: website, Hawl, Diwan.
 - **Encryption ([0008](0008-encryption-of-stored-financial-data.md)) is unchanged** except that the key-encryption key stays a Worker secret instead of moving to Cloud KMS, which needs a paid plan.
 
 ## Consequences
