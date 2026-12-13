@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Threat model and privacy page.
 - Writing style guide.
 - ADR 0005: same-origin Content-Security-Policy.
+- History section: the ZakathCalc prototypes, their calculation and known problems, with the archived technical audit and screens guide.
 
 ## Initial
 

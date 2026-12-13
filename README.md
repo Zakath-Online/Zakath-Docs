@@ -39,6 +39,7 @@
 | [Roadmap](roadmap.md) | Where the project is heading |
 | [Domains and hosting](operations/domains.md) | The zakath.online domain plan |
 | [Architecture decisions](decisions/README.md) | Architecture Decision Records (ADRs) |
+| [History](history/README.md) | The ZakathCalc prototypes that came before Zakath Online, and how they calculated |
 
 Project-specific detail lives next to the code:
 
