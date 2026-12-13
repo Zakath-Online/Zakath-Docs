@@ -21,4 +21,10 @@ Every repository keeps a `CHANGELOG.md` in the [Keep a Changelog](https://keepac
 
 ## Publishing
 
-No package is published to npm yet. Zakath-Web consumes Zakath-Engine through a commit-pinned Git dependency.
+Zakath-Engine and Zakath-Integrations publish to npm as `@zakath-online/engine` and `@zakath-online/integrations`. Publishing the GitHub release in step 4 starts the `Publish` workflow in that repository. It:
+
+1. checks that the release tag matches the version in `package.json`;
+2. runs `pnpm check`;
+3. runs `npm publish --provenance --access public`, so every version on npm links back to the commit and workflow that built it.
+
+The workflow needs an npm automation token for the `zakath-online` npm organisation, stored as the `NPM_TOKEN` repository secret. Nothing has been published yet: until the first release, Zakath-Web keeps consuming Zakath-Engine through a commit-pinned Git dependency.
