@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Writing style guide.
 - ADR 0005: same-origin Content-Security-Policy.
 - History section: the ZakathCalc prototypes, their calculation and known problems, with the archived technical audit and screens guide.
+- Release process: how Zakath-Engine and Zakath-Integrations publish to npm with provenance.
 
 ## Initial
 
